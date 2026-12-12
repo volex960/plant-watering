@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مواعيد ري النباتات — VIZORA</title>
+<meta name="description" content="تذكير ري النباتات: سجّل كل نبات وكل قد إيه بيتسقى، والتطبيق يقولك مين محتاج سقاية النهاردة.">
+<style>
+:root{--bg:#f2f6f1;--card:#fff;--ink:#152218;--muted:#5d6b60;--line:#e0e8e0;--accent:#2f6b3a;--soft:#eef5ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 12px 40px}
+header h1{font-size:1.3rem;margin:0 0 4px}
+header p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:1.4fr .8fr 1fr auto;gap:8px;align-items:end}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;background:var(--accent);color:#fff;min-height:44px}
+button.ghost{background:var(--soft);color:var(--accent)}
+button.mini{padding:6px 10px;min-height:34px;font-size:.8rem;background:var(--soft);color:var(--accent)}
+.pl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+.pl:last-child{border-bottom:0}
+.pl .nm{font-weight:700;font-size:.94rem}
+.pl .sub{color:var(--muted);font-size:.78rem}
+.tag{border-radius:99px;padding:2px 9px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.tag.ok{background:#e8f6ec;color:#1c6b32}
+.tag.soon{background:#fff5e0;color:#8a6410}
+.tag.today{background:#e8eefb;color:#1f3a8a}
+.tag.late{background:#fbe9e7;color:#a32a1c}
+.empty{color:var(--muted);text-align:center;padding:20px 0;font-size:.9rem}
+.note{color:var(--muted);font-size:.78rem;margin:10px 0 0}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-cms="title">مواعيد ري النباتات</h1>
+    <p data-cms="subtitle">سجّل كل نبات وكل قد إيه بيتسقى — والتطبيق ينبهك قبل ما يظمّى.</p>
+  </header>
+  <div class="ad-slot" data-slot="top"></div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="name">اسم النبات</label><input id="name" placeholder="مثال: ريحان"></div>
+      <div><label for="every">كل (يوم)</label><input id="every" type="number" min="1" value="3"></div>
+      <div><label for="last">آخر سقاية</label><input id="last" type="date"></div>
+      <div><button id="add">إضافة</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div id="list"></div>
+    <p class="empty" id="empty">مفيش نباتات لسه — ضيف أول نبات فوق.</p>
+  </div>
+
+  <p class="note" data-cms="note">المواعيد استرشادية — الظروف (حرارة، شمس، نوع التربة) بتغيّر احتياج النبات.</p>
+  <div class="ad-slot" data-slot="bottom"></div>
+</div>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
